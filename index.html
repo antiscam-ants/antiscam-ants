@@ -3,487 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AntiScam ($ANTS) – Solana Rug & Fake Token Scanner</title>
-  <link rel="icon" type="image/jpeg" href="https://twimg.com">
+  <title>AntiScam ($ANTS) – Colony Guard Scanner</title>
   <style>
-    :root {
-      --bg: #0b111e;
-      --card: #131c2e;
-      --card-border: #1e2d4a;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --green: #10b981;
-      --green-bg: rgba(16, 185, 129, 0.12);
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.12);
-      --yellow: #f59e0b;
-      --yellow-bg: rgba(245, 158, 11, 0.12);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Navbar */
-    header {
-      background: rgba(11, 17, 30, 0.9);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--card-border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      padding: 14px 0;
-    }
-
-    .nav-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      font-size: 1.05rem;
-      color: var(--text);
-    }
-
-    .brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 2px solid var(--accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 12px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      font-size: 0.9rem;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 8px;
-      transition: 0.2s;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-      background: var(--card);
-    }
-
-    .nav-links a.btn-pump {
-      background: var(--green);
-      color: #052e16;
-      font-weight: 700;
-    }
-
-    .nav-links a.btn-pump:hover {
-      opacity: 0.9;
-    }
-
-    /* Hero & Banner */
-    .hero {
-      padding: 28px 0 36px;
-      text-align: center;
-    }
-
-    .banner-wrapper {
-      width: 100%;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1px solid var(--card-border);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      background: #080d17;
-    }
-
-    .banner-wrapper img {
-      width: 100%;
-      height: auto;
-      aspect-ratio: 3 / 1;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hero-avatar {
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      border: 4px solid var(--bg);
-      margin-top: -44px;
-      position: relative;
-      z-index: 2;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
-    }
-
-    .hero h1 {
-      font-size: 2rem;
-      margin-top: 12px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      color: var(--muted);
-      max-width: 620px;
-      margin: 10px auto 20px;
-      font-size: 1.05rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #082f49;
-      border: none;
-      padding: 11px 20px;
-      border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-primary:hover {
-      background: var(--accent-hover);
-    }
-
-    .badge-free {
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      padding: 8px 14px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
-      padding: 26px;
-      margin-bottom: 24px;
-    }
-
-    .card h2 {
-      font-size: 1.35rem;
-      margin-bottom: 8px;
-    }
-
-    .card .subtitle {
-      color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
-    }
-
-    /* Scanner Input */
-    .scanner-box {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .scanner-box input {
-      flex: 1;
-      min-width: 240px;
-      background: #0b111e;
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      padding: 13px 16px;
-      border-radius: 10px;
-      font-size: 0.95rem;
-      font-family: monospace;
-      outline: none;
-    }
-
-    .scanner-box input:focus {
-      border-color: var(--accent);
-    }
-
-    .quick-tests {
-      margin-top: 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .quick-btn {
-      background: rgba(56, 189, 248, 0.1);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.25);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.82rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .quick-btn:hover {
-      background: rgba(56, 189, 248, 0.2);
-    }
-
-    /* Loading & Results */
-    #loading {
-      display: none;
-      text-align: center;
-      padding: 24px 0 8px;
-      color: var(--accent);
-      font-weight: 600;
-    }
-
-    #results {
-      display: none;
-      margin-top: 24px;
-      border-top: 1px solid var(--card-border);
-      padding-top: 22px;
-    }
-
-    .token-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .token-title {
-      font-size: 1.3rem;
-      font-weight: 700;
-    }
-
-    .verdict-banner {
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      margin-bottom: 18px;
-      font-size: 0.95rem;
-    }
-
-    .verdict-safe {
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1px solid rgba(16, 185, 129, 0.35);
-    }
-
-    .verdict-warn {
-      background: var(--yellow-bg);
-      color: var(--yellow);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-    }
-
-    .verdict-danger {
-      background: var(--red-bg);
-      color: var(--red);
-      border: 1px solid rgba(239, 68, 68, 0.4);
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .metric-item {
-      background: #0b111e;
-      border: 1px solid var(--card-border);
-      padding: 14px;
-      border-radius: 10px;
-    }
-
-    .metric-label {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .metric-value {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .checklist {
-      background: #0b111e;
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-
-    .checklist h4 {
-      margin-bottom: 10px;
-      font-size: 0.95rem;
-    }
-
-    .check-row {
-      display: flex;
-      justify-content: space-between;
-      padding: 7px 0;
-      border-bottom: 1px solid rgba(30, 45, 74, 0.6);
-      font-size: 0.9rem;
-    }
-
-    .check-row:last-child {
-      border-bottom: none;
-    }
-
-    .ext-links {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .ext-links a {
-      background: #0b111e;
-      border: 1px solid var(--card-border);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .ext-links a:hover {
-      border-color: var(--accent);
-    }
-
-    /* Transparency Section */
-    .address-box {
-      background: #0b111e;
-      border: 1px solid var(--card-border);
-      border-radius: 10px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-
-    .address-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .copy-small {
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      border: none;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .copy-small:hover {
-      background: rgba(56, 189, 248, 0.25);
-    }
-
-    .address-code {
-      font-family: monospace;
-      font-size: 0.9rem;
-      word-break: break-all;
-      color: var(--text);
-    }
-
-    .trust-badges {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .trust-badge {
-      background: var(--green-bg);
-      color: var(--green);
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    /* Golden Rules */
-    .rules-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .rules-list li {
-      background: #0b111e;
-      border: 1px solid var(--card-border);
-      padding: 14px 16px;
-      border-radius: 10px;
-      font-size: 0.93rem;
-      color: var(--muted);
-    }
-
-    .rules-list li strong {
-      color: var(--text);
-    }
-
-    /* Footer */
-    footer {
-      text-align: center;
-      padding: 24px 0 40px;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    footer .disclaimer {
-      max-width: 720px;
-      margin: 12px auto 0;
-      font-size: 0.78rem;
-      color: #64748b;
-    }
+    :root { --bg: #0b111e; --card: #131c31; --border: #23304d; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --green: #22c55e; --red: #ef4444; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 16px; }
+    .banner { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 14px; border: 1px solid var(--border); display: block; margin-bottom: 16px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .nav { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; }
+    .brand img { width: 38px; height: 38px; border-radius: 50%; }
+    .links a, button { background: #1e293b; color: var(--text); border: 1px solid var(--border); padding: 8px 13px; border-radius: 9px; text-decoration: none; font-size: 0.9rem; cursor: pointer; font-weight: 600; }
+    button.primary { background: var(--accent); color: #082f49; border: none; }
+    input { width: 100%; padding: 12px; border-radius: 9px; border: 1px solid var(--border); background: #0b111e; color: var(--text); margin: 10px 0; font-size: 0.95rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 12px; }
+    .stat { background: #0b111e; padding: 12px; border-radius: 10px; border: 1px solid var(--border); }
+    .stat small { color: var(--muted); display: block; }
+    .addr { background: #0b111e; padding: 10px; border-radius: 8px; font-family: monospace; font-size: 0.85rem; word-break: break-all; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin: 6px 0 12px; }
+    .badge-ok { color: var(--green); font-weight: 700; }
+    .badge-warn { color: var(--red); font-weight: 700; }
   </style>
 </head>
 <body>
-
-  <header>
-    <div class="container nav-inner">
+  <div class="wrap">
+    <div class="nav">
       <div class="brand">
+        <img src="https://twimg.com" alt="ANTS">
+        <span>Colony Guard v1.0</span>
+      </div>
+      <div class="links">
+        <a href="https://pump.fun" target="_blank">Pump.fun</a>
+        <a href="https://x.com" target="_blank">X</a>
+        <a href="https://t.me" target="_blank">Telegram</a>
+      </div>
+    </div>
+
+    <img class="banner" src="https://twimg.com" alt="AntiScam Banner">
+
+    <div class="card">
+      <h2 style="margin-top:0">Solana Token Rug & Fake Check 🐜🛡️</h2>
+      <p style="color:var(--muted)">Paste any Solana contract address below to inspect live market data, RugCheck risk status, and verify against fake $ANTS clones.</p>
+      <input id="caInput" placeholder="Enter Solana Contract Address (CA)..." value="5q6fua3UqcFecbk8spsHz34HDqXm2mJPyEcBdsQ5pump">
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="primary" onclick="scanToken()">🔍 Scan Token</button>
+        <button onclick="setTest('5q6fua3UqcFecbk8spsHz34HDqXm2mJPyEcBdsQ5pump')">Official $ANTS</button>
+        <button onclick="setTest('DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263')">BONK Example</button>
+      </div>
+      <div id="status" style="margin-top:12px; font-weight:600;"></div>
+      <div id="results" style="display:none;">
+        <div class="grid">
+          <div class="stat"><small>Token</small><strong id="rName">-</strong></div>
+          <div class="stat"><small>Price (USD)</small><strong id="rPrice">-</strong></div>
+          <div class="stat"><small>Liquidity</small><strong id="rLiq">-</strong></div>
+          <div class="stat"><small>RugCheck Score</small><strong id="rScore">-</strong></div>
+        </div>
+        <div id="extLinks" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Full Dev Transparency 🔍</h3>
+      <small style="color:var(--muted)">Official $ANTS Contract Address:</small>
+      <div class="addr"><span>5q6fua3UqcFecbk8spsHz34HDqXm2mJPyEcBdsQ5pump</span><button onclick="copyTxt('5q6fua3UqcFecbk8spsHz34HDqXm2mJPyEcBdsQ5pump')">Copy</button></div>
+      <small style="color:var(--muted)">Public Dev Wallet (1 SOL Buy):</small>
+      <div class="addr"><span>3oc2NSVeLJkepUQuWhDMB1ZmsU6AZz7EWmdJ85eZBvdP</span><button onclick="copyTxt('3oc2NSVeLJkepUQuWhDMB1ZmsU6AZz7EWmdJ85eZBvdP')">Copy</button></div>
+      <p style="margin-bottom:0; color:var(--green)">✅ Mint Revoked • ✅ Freeze Revoked • ✅ 0% Tax • ✅ Fair Launch</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">Colony Anti-Scam Rules 🛡️</h3>
+      <ul style="padding-left:18px; color:var(--muted); margin-bottom:0;">
+        <li><strong>Admins NEVER DM first:</strong> Anyone offering private support or bot setups is a scammer.</li>
+        <li><strong>Verify the CA:</strong> Always check the exact address here before swapping.</li>
+        <li><strong>Check holder distribution:</strong> Avoid tokens where a few wallets control most of the supply.</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    const OFFICIAL = "5q6fua3UqcFecbk8spsHz34HDqXm2mJPyEcBdsQ5pump";
+    function copyTxt(t) { navigator.clipboard.writeText(t); alert("Copied: " + t); }
+    function setTest(ca) { document.getElementById("caInput").value = ca; scanToken(); }
+    async function scanToken() {
+      const ca = document.getElementById("caInput").value.trim();
+      const st = document.getElementById("status");
+      const res = document.getElementById("results");
+      if (!ca) return;
+      st.innerHTML = "Scanning DexScreener & RugCheck...";
+      res.style.display = "none";
+      try {
+        const [dexR, rugR] = await Promise.all([
+          fetch("https://dexscreener.com" + ca).then(r => r.json()).catch(() => null),
+          fetch("https://rugcheck.xyz" + ca + "/report/summary").then(r => r.json()).catch(() => null)
+        ]);
+        const pair = dexR && dexR.pairs && dexR.pairs[0];
+        const sym = pair ? pair.baseToken.symbol : "Unknown";
+        const isFakeAnts = (sym.toUpperCase() === "ANTS" && ca !== OFFICIAL);
+        st.innerHTML = ca === OFFICIAL
+          ? '<span class="badge-ok">✅ VERIFIED OFFICIAL $ANTS TOKEN</span>'
+          : isFakeAnts
+          ? '<span class="badge-warn">🚨 WARNING: FAKE $ANTS CLONE DETECTED!</span>'
+          : '<span>ℹ️ Token Scan Complete (Always DYOR)</span>';
+        document.getElementById("rName").textContent = pair ? pair.baseToken.name + " (" + sym + ")" : "Not on DEX yet";
+        document.getElementById("rPrice").textContent = pair && pair.priceUsd ? "$" + pair.priceUsd : "Bonding Curve";
+        document.getElementById("rLiq").textContent = pair && pair.liquidity ? "$" + Math.round(pair.liquidity.usd).toLocaleString() : "Pump.fun Curve";
+        document.getElementById("rScore").textContent = rugR && rugR.score !== undefined ? rugR.score + " (" + (rugR.risks && rugR.risks.length ? rugR.risks[0].name : "Checked") + ")" : "See RugCheck";
+        document.getElementById("extLinks").innerHTML = `
+          <a href="https://dexscreener.com{ca}" target="_blank">DexScreener</a>
+          <a href="https://rugcheck.xyz{ca}" target="_blank">Full RugCheck</a>
+          <a href="https://solscan.io{ca}" target="_blank">Solscan</a>`;
+        res.style.display = "block";
+      } catch (e) {
+        st.textContent = "Error fetching token data. Check the CA and try again.";
+      }
+    }
+    scanToken();
+  </script>
+  <script data-goatcounter="https://goatcounter.com" async src="https://zgo.at"></script>
+</body>
+</html>
